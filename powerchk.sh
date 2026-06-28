@@ -72,7 +72,9 @@ do
 done
 
 # ping fail counter
-sleep $wait_time
+if [ $DRILL = false ]; then
+    sleep $wait_time
+fi
 while true
 do
     fail_cnt=0
@@ -104,5 +106,9 @@ do
             sleep $interval_sec
         fi
     done
-    sleep $task_interval_sec
+    if [ $DRILL = true ]; then
+        exit;
+    else
+        sleep $task_interval_sec
+    fi
 done
