@@ -32,8 +32,10 @@ check_cnt=5
 interval_sec=3
 # ping ip,default can set router
 ip=192.168.50.1
-# script crontab iterval
+# script call iterval
 task_interval_sec=60
+# Waiting for start time
+wait_time=30m
 # shutdown cost second= shutdown cost + buffer time
 shutdown_buffer_cost_min=`expr $shutdown_min + $buffer_min`
 #echo "shutdown_buffer_cost_min = $shutdown_buffer_cost_min"
@@ -70,7 +72,7 @@ do
 done
 
 # ping fail counter
-sleep 30m
+sleep $wait_time
 while true
 do
     fail_cnt=0
