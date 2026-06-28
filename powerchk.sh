@@ -102,5 +102,5 @@ do
             sleep $interval_sec
         fi
     done
-    sleep 1m
+    sleep $task_interval_sec
 done
