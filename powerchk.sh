@@ -73,6 +73,7 @@ done
 
 # ping fail counter
 if [ $DRILL = false ]; then
+    log_tool -t 0 -N "Power Check" -G "NAS Power Status" -a "[Power Check] Power check will start in $wait_time minutes." 4
     sleep $wait_time
 fi
 while true
